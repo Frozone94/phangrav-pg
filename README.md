@@ -119,6 +119,8 @@ python -m build --wheel
 
 ### 4. Download Primary Offline Wheelhouse (Default PyPI PyTorch with CUDA)
 
+> **Compatibility note:** `requirements.txt` pins `torch==2.12.1`, `torch-geometric==2.8.1`, and `torchdiffeq==0.2.5` (and `pyproject.toml` caps `torch>=2.9,<2.16`) because PyTorch 2.16.0 removed `torch.jit.script`, which `torch-geometric` still references on import.
+
 ```bash
 python -m pip download -r requirements.txt -d ./wheelhouse
 ```
