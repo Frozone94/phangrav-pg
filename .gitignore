@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Build / packaging / offline wheelhouse
+dist/
+build/
+*.egg-info/
+*.whl
+wheelhouse/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Benchmark scratch outputs
+benchmark_results/*.tmp
+
+# OS / IDE metadata
+.DS_Store
+.vscode/
+.idea/

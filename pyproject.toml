@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phangrav"
+version = "0.1.0"
+description = "PhanGrav - PG: Physics-constrained continuous-time spatiotemporal forecasting and prescriptive Counter-UAS allocation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "PhanGrav Contributors" }]
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "scipy>=1.12,<2.0",
+    "pydantic>=2.6,<3.0",
+    "h3>=4.0,<5.0",
+    "torch>=2.2,<3.0",
+    "torchdiffeq>=0.2.3,<1.0",
+    "torch-geometric>=2.5,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "build>=1.2",
+]
+cvxpy = [
+    "cvxpy>=1.5",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
