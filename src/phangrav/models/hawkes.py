@@ -310,7 +310,12 @@ class SpatioTemporalHawkesModel(nn.Module):
         h_spatial = self.encoders[class_key](x, imp_graph)
         h0 = self.h0_params[class_key].to(dtype=dtype, device=device)
 
-        t_grid, h_traj = self.odes[class_key].integrate_grid(h0, h_spatial, t0, t1)
+        if t0 > 0.0:
+            _prefix_t, h_prefix = self.odes[class_key].integrate_grid(h0, h_spatial, 0.0, t0)
+            h_start = h_prefix[-1]
+        else:
+            h_start = h0
+        t_grid, h_traj = self.odes[class_key].integrate_grid(h_start, h_spatial, t0, t1)
         mu_grid = self._baseline_from_states(class_key, h_traj)
         if t_grid.numel() > 1:
             int_baseline = torch.trapezoid(mu_grid.sum(dim=1), t_grid)
@@ -369,6 +374,8 @@ class SpatioTemporalHawkesModel(nn.Module):
 
         int_exc = self.compute_excitation_integral(class_key, imp_graph, events_idx, t0, t1)
         class_ll = sum_log_lambda - int_baseline - int_exc
+        if not self.model_config.class_conditioned and len(self.drone_classes) > 1 and n_in_window > 0:
+            class_ll = class_ll - float(n_in_window) * math.log(float(len(self.drone_classes)))
         return class_ll, n_in_window
 
     def log_likelihood(
