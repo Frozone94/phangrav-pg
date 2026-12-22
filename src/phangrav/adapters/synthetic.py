@@ -556,8 +556,8 @@ class SyntheticAdapter(BaseAdapter):
             ev_lat, ev_lon = _offset_latlon_km(
                 base_lat,
                 base_lon,
-                float(rng.normal(0.0, 0.14)),
-                float(rng.normal(0.0, 0.14)),
+                float(rng.normal(0.0, 0.08)),
+                float(rng.normal(0.0, 0.08)),
             )
             ev_cell = grid.quantize_point(ev_lat, ev_lon, snap_to_grid=True)
             profile = self._drone_profiles[dc]
@@ -594,10 +594,10 @@ class SyntheticAdapter(BaseAdapter):
                 p_lat, p_lon = _offset_latlon_km(
                     ev_lat,
                     ev_lon,
-                    float(rng.normal(0.0, 0.35)),
-                    float(rng.normal(0.0, 0.35)),
+                    float(rng.normal(0.0, 0.09)),
+                    float(rng.normal(0.0, 0.09)),
                 )
-                p_time = max(0.0, float(t_ev + rng.normal(0.0, 0.08)))
+                p_time = max(0.0, float(t_ev + rng.normal(0.0, 0.025)))
                 pings.append(
                     TelemetryPing(
                         ping_id=f"ping_{ping_counter:06d}",
@@ -606,8 +606,8 @@ class SyntheticAdapter(BaseAdapter):
                         lon=p_lon,
                         modality=TelemetryModality.SAR,
                         signal_strength=float(np.clip(rng.uniform(0.68, 0.96), 0.0, 1.0)),
-                        spatial_sigma_km=float(rng.uniform(0.7, 1.2)),
-                        temporal_sigma_hours=float(rng.uniform(0.12, 0.25)),
+                        spatial_sigma_km=float(rng.uniform(0.18, 0.28)),
+                        temporal_sigma_hours=float(rng.uniform(0.04, 0.08)),
                         is_civilian_clutter=False,
                     )
                 )
@@ -616,14 +616,14 @@ class SyntheticAdapter(BaseAdapter):
             # Thermal: attenuated and spatially degraded under heavy cloud cover.
             p_thermal_det = profile.thermal_signature * (1.0 - 0.75 * c_cloud)
             if rng.random() < p_thermal_det:
-                jitter_scale = 0.30 + 0.55 * c_cloud
+                jitter_scale = 0.08 + 0.14 * c_cloud
                 p_lat, p_lon = _offset_latlon_km(
                     ev_lat,
                     ev_lon,
                     float(rng.normal(0.0, jitter_scale)),
                     float(rng.normal(0.0, jitter_scale)),
                 )
-                p_time = max(0.0, float(t_ev + rng.normal(0.0, 0.09)))
+                p_time = max(0.0, float(t_ev + rng.normal(0.0, 0.03)))
                 sig = profile.thermal_signature * (1.0 - 0.35 * c_cloud) + float(
                     rng.uniform(0.08, 0.20)
                 )
@@ -635,8 +635,8 @@ class SyntheticAdapter(BaseAdapter):
                         lon=p_lon,
                         modality=TelemetryModality.THERMAL,
                         signal_strength=float(np.clip(sig, 0.15, 1.0)),
-                        spatial_sigma_km=float((0.8 + 0.8 * c_cloud) * rng.uniform(0.9, 1.2)),
-                        temporal_sigma_hours=float(rng.uniform(0.15, 0.28)),
+                        spatial_sigma_km=float((0.20 + 0.18 * c_cloud) * rng.uniform(0.9, 1.15)),
+                        temporal_sigma_hours=float(rng.uniform(0.05, 0.09)),
                         is_civilian_clutter=False,
                     )
                 )
@@ -648,10 +648,10 @@ class SyntheticAdapter(BaseAdapter):
                 p_lat, p_lon = _offset_latlon_km(
                     ev_lat,
                     ev_lon,
-                    float(rng.normal(0.0, 0.28)),
-                    float(rng.normal(0.0, 0.28)),
+                    float(rng.normal(0.0, 0.08)),
+                    float(rng.normal(0.0, 0.08)),
                 )
-                p_time = max(0.0, float(t_ev + rng.normal(0.0, 0.07)))
+                p_time = max(0.0, float(t_ev + rng.normal(0.0, 0.02)))
                 pings.append(
                     TelemetryPing(
                         ping_id=f"ping_{ping_counter:06d}",
@@ -660,8 +660,8 @@ class SyntheticAdapter(BaseAdapter):
                         lon=p_lon,
                         modality=TelemetryModality.ADSB,
                         signal_strength=float(np.clip(rng.uniform(0.65, 0.95), 0.0, 1.0)),
-                        spatial_sigma_km=float(rng.uniform(0.6, 1.1)),
-                        temporal_sigma_hours=float(rng.uniform(0.10, 0.22)),
+                        spatial_sigma_km=float(rng.uniform(0.16, 0.26)),
+                        temporal_sigma_hours=float(rng.uniform(0.04, 0.07)),
                         is_civilian_clutter=False,
                     )
                 )
@@ -708,8 +708,8 @@ class SyntheticAdapter(BaseAdapter):
             fake_lat, fake_lon = _offset_latlon_km(
                 base_lat,
                 base_lon,
-                float(rng.normal(0.0, 0.15)),
-                float(rng.normal(0.0, 0.15)),
+                float(rng.normal(0.0, 0.08)),
+                float(rng.normal(0.0, 0.08)),
             )
             fake_cell = grid.quantize_point(fake_lat, fake_lon, snap_to_grid=True)
             fake_dc = dc_choices[int(rng.integers(0, 2))]
@@ -736,10 +736,10 @@ class SyntheticAdapter(BaseAdapter):
                 p_lat, p_lon = _offset_latlon_km(
                     fake_lat,
                     fake_lon,
-                    float(rng.normal(0.0, 0.55)),
-                    float(rng.normal(0.0, 0.55)),
+                    float(rng.normal(0.0, 0.14)),
+                    float(rng.normal(0.0, 0.14)),
                 )
-                p_time = max(0.0, float(t_fake + rng.normal(0.0, 0.22)))
+                p_time = max(0.0, float(t_fake + rng.normal(0.0, 0.04)))
                 pings.append(
                     TelemetryPing(
                         ping_id=f"ping_{ping_counter:06d}",
@@ -747,9 +747,9 @@ class SyntheticAdapter(BaseAdapter):
                         lat=p_lat,
                         lon=p_lon,
                         modality=TelemetryModality.ADSB,
-                        signal_strength=float(rng.uniform(0.58, 0.88)),
-                        spatial_sigma_km=float(rng.uniform(0.7, 1.3)),
-                        temporal_sigma_hours=float(rng.uniform(0.15, 0.30)),
+                        signal_strength=float(rng.uniform(0.60, 0.88)),
+                        spatial_sigma_km=float(rng.uniform(0.20, 0.30)),
+                        temporal_sigma_hours=float(rng.uniform(0.05, 0.09)),
                         is_civilian_clutter=True,
                     )
                 )
@@ -760,10 +760,10 @@ class SyntheticAdapter(BaseAdapter):
                 p_lat, p_lon = _offset_latlon_km(
                     fake_lat,
                     fake_lon,
-                    float(rng.normal(0.0, 0.70)),
-                    float(rng.normal(0.0, 0.70)),
+                    float(rng.normal(0.0, 0.15)),
+                    float(rng.normal(0.0, 0.15)),
                 )
-                p_time = max(0.0, float(t_fake + rng.normal(0.0, 0.26)))
+                p_time = max(0.0, float(t_fake + rng.normal(0.0, 0.04)))
                 pings.append(
                     TelemetryPing(
                         ping_id=f"ping_{ping_counter:06d}",
@@ -771,9 +771,9 @@ class SyntheticAdapter(BaseAdapter):
                         lat=p_lat,
                         lon=p_lon,
                         modality=TelemetryModality.THERMAL,
-                        signal_strength=float(rng.uniform(0.42, 0.70)),
-                        spatial_sigma_km=float(rng.uniform(0.9, 1.5)),
-                        temporal_sigma_hours=float(rng.uniform(0.18, 0.32)),
+                        signal_strength=float(rng.uniform(0.45, 0.72)),
+                        spatial_sigma_km=float(rng.uniform(0.22, 0.34)),
+                        temporal_sigma_hours=float(rng.uniform(0.05, 0.10)),
                         is_civilian_clutter=False,
                     )
                 )
@@ -788,8 +788,8 @@ class SyntheticAdapter(BaseAdapter):
             p_lat, p_lon = _offset_latlon_km(
                 base_lat,
                 base_lon,
-                float(rng.normal(0.0, 1.2)),
-                float(rng.normal(0.0, 1.2)),
+                float(rng.normal(0.0, 0.35)),
+                float(rng.normal(0.0, 0.35)),
             )
             pings.append(
                 TelemetryPing(
@@ -799,8 +799,8 @@ class SyntheticAdapter(BaseAdapter):
                     lon=p_lon,
                     modality=TelemetryModality.ADSB,
                     signal_strength=float(rng.uniform(0.55, 0.90)),
-                    spatial_sigma_km=float(rng.uniform(0.7, 1.3)),
-                    temporal_sigma_hours=float(rng.uniform(0.15, 0.30)),
+                    spatial_sigma_km=float(rng.uniform(0.20, 0.32)),
+                    temporal_sigma_hours=float(rng.uniform(0.05, 0.10)),
                     is_civilian_clutter=True,
                 )
             )
@@ -815,8 +815,8 @@ class SyntheticAdapter(BaseAdapter):
             p_lat, p_lon = _offset_latlon_km(
                 base_lat,
                 base_lon,
-                float(rng.normal(0.0, 1.4)),
-                float(rng.normal(0.0, 1.4)),
+                float(rng.normal(0.0, 0.35)),
+                float(rng.normal(0.0, 0.35)),
             )
             pings.append(
                 TelemetryPing(
@@ -826,8 +826,8 @@ class SyntheticAdapter(BaseAdapter):
                     lon=p_lon,
                     modality=TelemetryModality.THERMAL,
                     signal_strength=float(rng.uniform(0.35, 0.65)),
-                    spatial_sigma_km=float(rng.uniform(1.0, 1.7)),
-                    temporal_sigma_hours=float(rng.uniform(0.20, 0.35)),
+                    spatial_sigma_km=float(rng.uniform(0.24, 0.36)),
+                    temporal_sigma_hours=float(rng.uniform(0.06, 0.11)),
                     is_civilian_clutter=False,
                 )
             )
