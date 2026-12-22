@@ -59,7 +59,10 @@ jobs:
         run: pytest -v
 
       - name: Run benchmark suite
-        run: python scripts/benchmark.py --seeds 2 --epochs 35 --output-dir benchmark_results
+        run: |
+          python scripts/benchmark.py --seeds 2 --epochs 30 --workers 2 --rolling-origins 1 --output-dir benchmark_results
+          test -s benchmark_results/benchmark_results.csv
+          [ "$(wc -l < benchmark_results/benchmark_results.csv)" -gt 1 ]
 
       - name: Append benchmark report to step summary
         if: always()

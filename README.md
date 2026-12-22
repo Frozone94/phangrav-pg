@@ -103,13 +103,28 @@ pytest -v
 python scripts/benchmark.py --output-dir benchmark_results
 ```
 
-Runs the five benchmark questions (**Q1–Q5**) and reports artifacts under `benchmark_results/`:
-- **Q1**: Asymmetric directed Boltzmann impedance and adaptive adjacency (`A_apt`) lift vs. symmetric/physics-only baselines.
+Supports configurable seeds, rolling-origin lookback windows (`30,90,180,365` days), regime-tagged prior pretraining + recent-regime fine-tuning, and multi-horizon (`24h`, `72h`, `168h`) Top-10 H3 rank overlap:
+
+```bash
+python scripts/benchmark.py \
+  --seeds 5 \
+  --epochs 35 \
+  --workers 4 \
+  --lookback-days 30,90,180,365 \
+  --horizons 24,72,168 \
+  --rolling-origins 1 \
+  --regime-prior-finetune \
+  --output-dir benchmark_results
+```
+
+Runs the five benchmark questions (**Q1–Q5**) plus rolling-origin multi-horizon evaluation and writes atomically verified artifacts under `benchmark_results/`:
+- **Q1**: Asymmetric directed Boltzmann impedance and adaptive adjacency (`A_apt`) lift vs. symmetric/physics-only baselines, plus `24h`/`72h`/`168h` Top-10 H3 rank overlap.
 - **Q2**: Phase 1 Bayesian gating precision/recall under OSINT disinformation, cloud-cover thermal occlusion, and civilian-airport ADS-B clutter.
 - **Q3**: Feature-group ablation and L1 physical-scale shrinkage separating high-ROI terrain/weather/infrastructure signals from low-ROI noise feeds.
 - **Q4**: Class-conditioned vs. pooled single-profile modeling impact on intensity forecasting and allocation utility.
-- **Q5**: Downstream Counter-UAS allocation shift metrics and realized utility across ablations.
-- **Stability & scaling checks**: zero-NaN gradient/loss verification across training and sparse graph memory scaling on large H3 `k_ring` grids.
+- **Q5**: Downstream Counter-UAS allocation shift magnitude separated from sign-aware realized utility delta (`KEEP`, `DROP_HARMFUL`, `REVIEW_SHIFT_NEUTRAL`, `CANDIDATE_DROP`).
+- **Rolling-origin horizons**: `30/90/180/365d` lookbacks + optional regime-tagged prior & fine-tune across `24h`, `72h`, and `168h` horizons.
+- **Stability & scaling checks**: zero-NaN gradient/loss verification across training, non-empty verified `benchmark_results.csv`, and sparse graph memory scaling on large H3 `k_ring` grids.
 
 ### 3. Build Standalone Wheel
 
